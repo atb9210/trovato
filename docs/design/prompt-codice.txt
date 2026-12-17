@@ -1,0 +1,27 @@
+Bene il DESIGN.md. Ora trasformalo in codice pronto da integrare, poco e ordinato. Niente mockup monolitico.
+
+STACK: Next.js 16 App Router, React 19, TypeScript, Tailwind 4, Server Actions. Autenticazione Clerk già pronta. Nessuna libreria in più. Server Components di default, "use client" solo dove serve.
+
+REGOLE: un componente per file, massimo 70 righe per file, nessuna duplicazione, token colore solo in src/app/globals.css (@theme più prefers-color-scheme) e utility @utility per campo e pulsanti; nei componenti solo classi Tailwind con i token. Icone in un unico componente Icona. HTML nativo dove basta: <select>, <dialog> per la conferma, radio per la frequenza, attributi required, minlength, maxlength.
+
+STRUTTURA:
+src/app/globals.css
+src/app/(app)/layout.tsx (auth.protect e navbar), loading.tsx, error.tsx
+src/app/(app)/annunci/page.tsx, ricerche/page.tsx, nuova/page.tsx, profilo/page.tsx
+src/components/... (comuni, annunci, ricerche, nuova, profilo)
+src/lib/formato.ts (tempo relativo, prezzo, nome regione)
+
+BACKEND GIÀ PRONTO, importa solo da "@/lib/contratto" e non inventare altro:
+type Risultato<T> = { ok: true; dati: T } | { ok: false; errore: "non_autorizzato"|"dati_non_validi"|"non_trovato"|"limite_ricerche"|"servizio_non_disponibile" }
+elencoAnnunci(): Promise<Risultato<{ ricercaId:number; urn:string; titolo:string; prezzo:number|null; comune:string|null; url:string; data:string|null; parola:string }[]>>  (data = "YYYY-MM-DD HH:mm:ss", ora italiana)
+elencoRicerche(): Promise<Risultato<{ id:number; parola:string; regione:string|null; prezzoMax:number|null; frequenza:number /*minuti*/; prossimo:number /*ms epoch, 0 = mai*/; avviata:boolean }[]>>
+creaRicerca({ parola, regione, prezzoMax, frequenza }) con stringhe dal form ("" = vuoto)
+eliminaRicerca({ id })
+leggiProfilo(): Promise<Risultato<{ telegramChat:string|null }>>
+salvaProfilo({ telegramChat })
+FREQUENZE: {minuti,testo}[]; REGIONI: string[] (slug tipo "friuli-venezia-giulia"); LIMITE_RICERCHE: 5
+Le funzioni senza argomenti si chiamano con elencoRicerche(undefined). Chiamate da un form client passano per useActionState.
+
+LIMITI DEL BACKEND: eliminando una ricerca si eliminano anche i suoi annunci (correggi il testo della conferma). Non esiste un campo "ultimo controllo": si calcola da prossimo meno frequenza solo se avviata. La novità è una prop booleana "nuovo" della riga, per ora sempre false. La parola cercata da mostrare nella riga è "parola".
+
+RISPONDI solo con blocchi di codice, un file per blocco, e la PRIMA riga di ogni blocco è un commento col percorso, per esempio // src/components/comuni/Icona.tsx (in globals.css usa /* src/app/globals.css */). Nessun testo fuori dai blocchi.

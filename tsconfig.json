@@ -37,7 +37,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": [
+  "exclude": ["docs", 
     "node_modules"
   ]
 }

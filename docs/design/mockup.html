@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SnipeDeal — Anteprima schermate e stati (390px)</title>
+  <style>
+    :root {
+      --bg-canvas: #F4F4F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #FAFAFA;
+      --bg-accent-soft: #FFF7ED;
+      --bg-danger-soft: #FEF2F2;
+      --border-subtle: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --brand: #C2410C;
+      --brand-pressed: #9A3412;
+      --brand-text: #C2410C;
+      --on-brand: #FFFFFF;
+      --danger: #B91C1C;
+      --danger-pressed: #991B1B;
+      --focus-ring: #C2410C;
+      --skeleton: #E4E4E7;
+      --backdrop: rgba(9, 9, 11, 0.45);
+      --radius-tag: 6px;
+      --radius-control: 10px;
+      --radius-panel: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #09090B;
+        --bg-surface: #121215;
+        --bg-subtle: #1C1C21;
+        --bg-accent-soft: #24140B;
+        --bg-danger-soft: #2A1215;
+        --border-subtle: #27272A;
+        --border-strong: #3F3F46;
+        --text-primary: #FAFAFA;
+        --text-secondary: #A1A1AA;
+        --text-muted: #8F8F98;
+        --brand: #FB923C;
+        --brand-pressed: #F97316;
+        --brand-text: #FB923C;
+        --on-brand: #09090B;
+        --danger: #F87171;
+        --danger-pressed: #DC2626;
+        --focus-ring: #FB923C;
+        --skeleton: #27272A;
+        --backdrop: rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Griglia espositiva dei frame da 390px */
+    .board {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1700px;
+      margin: 0 auto;
+    }
+
+    .frame-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 390px;
+      flex-shrink: 0;
+    }
+
+    .frame-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 2px;
+    }
+
+    .phone {
+      position: relative;
+      width: 390px;
+      height: 760px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Intestazione schermata */
+    .page-header {
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .header-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .header-meta.brand {
+      color: var(--brand-text);
+      font-weight: 600;
+    }
+
+    /* Area contenuto scorrevole */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .content-padded {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Riga annuncio — Punto memorabile */
+    .listing-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      min-height: 44px;
+    }
+
+    .listing-row.is-new {
+      background-color: var(--bg-accent-soft);
+      border-left: 3px solid var(--brand);
+      padding-left: 13px;
+    }
+
+    .listing-row:active {
+      background-color: var(--bg-subtle);
+    }
+
+    .listing-row:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    .listing-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .listing-price {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .listing-time-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .listing-time {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 18px;
+    }
+
+    .listing-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .listing-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .listing-city {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Etichette */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: var(--radius-tag);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      background-color: var(--bg-canvas);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .tag-new {
+      background-color: var(--bg-accent-soft);
+      color: var(--brand-text);
+      border-color: var(--brand);
+    }
+
+    /* Riga ricerca */
+    .search-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+    }
+
+    .search-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-word {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--text-primary);
+    }
+
+    .search-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .search-times {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-secondary);
+    }
+
+    .search-times .pending {
+      color: var(--brand-text);
+      font-weight: 500;
+    }
+
+    /* Pulsanti */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 20px;
+      border-radius: var(--radius-control);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: var(--on-brand);
+      width: 100%;
+    }
+
+    .btn-primary:active {
+      background-color: var(--brand-pressed);
+    }
+
+    .btn-primary:disabled {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      height: 44px;
+      padding: 0 16px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:active {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-danger-solid {
+      height: 44px;
+      padding: 0 16px;
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-danger-solid {
+        background-color: var(--danger-pressed);
+        color: #FFFFFF;
+      }
+    }
+
+    .btn-icon-danger {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-control);
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-danger:active {
+      background-color: var(--bg-danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-icon-danger:focus-visible {
+      outline: 2px solid var(--danger);
+      outline-offset: 2px;
+    }
+
+    /* Campi modulo */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--text-secondary);
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 48px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input:focus-visible,
+    .select:focus-visible {
+      border-color: var(--brand);
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 0;
+    }
+
+    .input:disabled,
+    .select:disabled {
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+      cursor: not-allowed;
+    }
+
+    /* Scelta frequenza */
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .freq-option {
+      height: 44px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .freq-option.is-selected {
+      background-color: var(--bg-accent-soft);
+      border: 1.5px solid var(--brand);
+      color: var(--brand-text);
+      font-weight: 600;
+    }
+
+    .freq-option:disabled {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Pannelli e banner */
+    .panel {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-panel);
+      background-color: var(--bg-surface);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-body {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .steps-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .banner {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-panel);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .banner svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .banner-limit {
+      background-color: var(--bg-accent-soft);
+      border: 1px solid var(--brand);
+      color: var(--text-primary);
+    }
+
+    .banner-limit svg {
+      color: var(--brand-text);
+    }
+
+    .banner-error {
+      flex-direction: column;
+      background-color: var(--bg-danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+    }
+
+    .banner-error-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Stato vuoto */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 24px;
+      gap: 12px;
+    }
+
+    .empty-state svg {
+      color: var(--text-muted);
+    }
+
+    .empty-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--text-primary);
+    }
+
+    .empty-desc {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+      max-width: 280px;
+    }
+
+    /* Scheletro di caricamento */
+    .skeleton-row {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skel-bar {
+      background-color: var(--skeleton);
+      border-radius: 6px;
+    }
+
+    .skel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Modale conferma eliminazione */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 358px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 24px;
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Barra di navigazione inferiore */
+    .bottom-nav {
+      height: calc(64px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 48px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 14px;
+      border-radius: var(--radius-control);
+    }
+
+    .nav-item.is-active {
+      color: var(--brand-text);
+    }
+
+    .nav-item:active {
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-item:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="board">
+
+    <!-- 1. SCHERMATA ANNUNCI -->
+    <section class="frame-wrapper" aria-label="Schermata Annunci">
+      <div class="frame-caption">1. Annunci (390 px)</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Annunci</h1>
+          <span class="header-meta brand tabular">2 nuovi</span>
+        </header>
+
+        <div class="content">
+          <a href="#subito-1" class="listing-row is-new">
+            <div class="listing-top">
+              <span class="listing-price tabular">240 €</span>
+              <span class="listing-time-group">
+                <span class="tag tag-new">Nuovo</span>
+                <span class="listing-time tabular">4 min fa</span>
+              </span>
+            </div>
+            <div class="listing-title">Lenovo ThinkPad X1 Carbon 6th Gen i5 16GB 256GB SSD</div>
+            <div class="listing-bottom">
+              <span class="listing-city">Castelfranco Veneto (TV)</span>
+              <span class="tag">ThinkPad X1</span>
+            </div>
+          </a>
+
+          <a href="#subito-2" class="listing-row is-new">
+            <div class="listing-top">
+              <span class="listing-price tabular">115 €</span>
+              <span class="listing-time-group">
+                <span class="tag tag-new">Nuovo</span>
+                <span class="listing-time tabular">19 min fa</span>
+              </span>
+            </div>
+            <div class="listing-title">ThinkDiag 2 diagnosi auto OBD2 completa</div>
+            <div class="listing-bottom">
+              <span class="listing-city">Padova (PD)</span>
+              <span class="tag">ThinkDiag</span>
+            </div>
+          </a>
+
+          <a href="#subito-3" class="listing-row">
+            <div class="listing-top">
+              <span class="listing-price tabular">380 €</span>
+              <span class="listing-time tabular">1 h fa</span>
+            </div>
+            <div class="listing-title">MacBook Air M1 8GB 256GB batteria 91%</div>
+            <div class="listing-bottom">
+              <span class="listing-city">Milano (MI)</span>
+              <span class="tag">MacBook M1</span>
+            </div>
+          </a>
+
+          <a href="#subito-4" class="listing-row">
+            <div class="listing-top">
+              <span class="listing-price tabular">165 €</span>
+              <span class="listing-time tabular">2 h fa</span>
+            </div>
+            <div class="listing-title">Lenovo ThinkPad L15 Gen 1 Ryzen 5 8GB</div>
+            <div class="listing-bottom">
+              <span class="listing-city">Verona (VR)</span>
+              <span class="tag">ThinkPad L15</span>
+            </div>
+          </a>
+
+          <a href="#subito-5" class="listing-row">
+            <div class="listing-top">
+              <span class="listing-price tabular">95 €</span>
+              <span class="listing-time tabular">5 h fa</span>
+            </div>
+            <div class="listing-title">Monitor Dell UltraSharp 24" U2419H IPS</div>
+            <div class="listing-bottom">
+              <span class="listing-city">Treviso (TV)</span>
+              <span class="tag">Dell UltraSharp</span>
+            </div>
+          </a>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navigazione principale">
+          <a href="#annunci" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 2. SCHERMATA RICERCHE (con conferma eliminazione) -->
+    <section class="frame-wrapper" aria-label="Schermata Ricerche">
+      <div class="frame-caption">2. Ricerche — 5/5 (con conferma eliminazione)</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Ricerche</h1>
+          <span class="header-meta tabular">5 / 5</span>
+        </header>
+
+        <div class="content">
+          <div class="search-row">
+            <div class="search-info">
+              <div class="search-word">ThinkPad X1 Carbon</div>
+              <div class="search-tags">
+                <span class="tag">Veneto</span>
+                <span class="tag tabular">Max 300 €</span>
+                <span class="tag tabular">15 min</span>
+              </div>
+              <div class="search-times tabular">
+                <span>Ultimo controllo: oggi 12:15</span>
+                <span>Prossimo controllo: oggi 12:30</span>
+              </div>
+            </div>
+            <button class="btn-icon-danger" aria-label="Elimina ThinkPad X1 Carbon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+
+          <div class="search-row">
+            <div class="search-info">
+              <div class="search-word">ThinkDiag 2</div>
+              <div class="search-tags">
+                <span class="tag">Tutta Italia</span>
+                <span class="tag tabular">Max 150 €</span>
+                <span class="tag tabular">30 min</span>
+              </div>
+              <div class="search-times tabular">
+                <span>Ultimo controllo: oggi 12:00</span>
+                <span>Prossimo controllo: oggi 12:30</span>
+              </div>
+            </div>
+            <button class="btn-icon-danger" aria-label="Elimina ThinkDiag 2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+
+          <div class="search-row">
+            <div class="search-info">
+              <div class="search-word">MacBook Air M1</div>
+              <div class="search-tags">
+                <span class="tag">Lombardia</span>
+                <span class="tag tabular">Max 450 €</span>
+                <span class="tag tabular">1 h</span>
+              </div>
+              <div class="search-times tabular">
+                <span class="pending">Primo controllo in corso</span>
+              </div>
+            </div>
+            <button class="btn-icon-danger" aria-label="Elimina MacBook Air M1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Finestra di conferma -->
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+          <div class="modal-panel">
+            <h2 class="modal-title" id="dlg-title">Eliminare questa ricerca?</h2>
+            <p class="modal-desc">Non riceverai più avvisi per "ThinkPad X1 Carbon". Gli annunci già trovati resteranno visibili.</p>
+            <div class="modal-actions">
+              <button class="btn btn-secondary">Annulla</button>
+              <button class="btn btn-danger-solid">Elimina</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navigazione principale">
+          <a href="#annunci" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. SCHERMATA NUOVA RICERCA -->
+    <section class="frame-wrapper" aria-label="Schermata Nuova ricerca">
+      <div class="frame-caption">3. Nuova ricerca</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Nuova ricerca</h1>
+          <span class="header-meta tabular">3 / 5</span>
+        </header>
+
+        <form class="content content-padded" onsubmit="return false;">
+          <div class="field">
+            <label class="field-label" for="kw">Parola cercata</label>
+            <input class="input" id="kw" type="text" placeholder="es. ThinkPad X1 Carbon" value="Dell Latitude 7420">
+            <span class="field-hint">Da 2 a 60 caratteri.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="reg">Regione</label>
+            <select class="select" id="reg">
+              <option>Tutta Italia</option>
+              <option selected>Veneto</option>
+              <option>Lombardia</option>
+              <option>Emilia-Romagna</option>
+              <option>Piemonte</option>
+              <option>Lazio</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="maxp">Prezzo massimo (facoltativo)</label>
+            <input class="input tabular" id="maxp" type="number" inputmode="numeric" placeholder="Nessun limite" value="280">
+          </div>
+
+          <div class="field">
+            <span class="field-label">Frequenza di controllo</span>
+            <div class="freq-grid" role="radiogroup" aria-label="Frequenza di controllo">
+              <button type="button" class="freq-option tabular">15 min</button>
+              <button type="button" class="freq-option tabular is-selected">30 min</button>
+              <button type="button" class="freq-option tabular">1 h</button>
+              <button type="button" class="freq-option tabular">3 h</button>
+              <button type="button" class="freq-option tabular">6 h</button>
+              <button type="button" class="freq-option tabular">12 h</button>
+              <button type="button" class="freq-option tabular">1 giorno</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 8px;">Salva ricerca</button>
+        </form>
+
+        <nav class="bottom-nav" aria-label="Navigazione principale">
+          <a href="#annunci" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. SCHERMATA PROFILO -->
+    <section class="frame-wrapper" aria-label="Schermata Profilo">
+      <div class="frame-caption">4. Profilo</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Profilo</h1>
+        </header>
+
+        <div class="content content-padded">
+          <div class="panel">
+            <div class="panel-title">Account</div>
+            <div class="panel-body">achraf@esempio.it</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Avvisi Telegram</div>
+            <div class="field">
+              <label class="field-label" for="tg-id">ID chat Telegram</label>
+              <input class="input tabular" id="tg-id" type="text" inputmode="numeric" placeholder="es. 123456789" value="482910443">
+            </div>
+            <ol class="steps-list">
+              <li>Apri Telegram e cerca @userinfobot.</li>
+              <li>Invia /start per ricevere il tuo ID numerico.</li>
+              <li>Incolla il numero qui sopra e salva.</li>
+            </ol>
+            <button class="btn btn-primary" type="button">Salva ID chat</button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Sessione</div>
+            <button class="btn btn-secondary" type="button">Esci dall'account</button>
+          </div>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Navigazione principale">
+          <a href="#annunci" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 5. STATO LIMITE RAGGIUNTO -->
+    <section class="frame-wrapper" aria-label="Stato limite raggiunto">
+      <div class="frame-caption">Stato: Limite raggiunto (5/5)</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Nuova ricerca</h1>
+          <span class="header-meta tabular">5 / 5</span>
+        </header>
+
+        <div class="content content-padded">
+          <div class="banner banner-limit" role="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            <span>Hai raggiunto il limite di 5 ricerche attive. Elimina una ricerca esistente per aggiungerne una nuova.</span>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Parola cercata</label>
+            <input class="input" type="text" placeholder="es. ThinkPad X1 Carbon" disabled>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Regione</label>
+            <select class="select" disabled>
+              <option>Tutta Italia</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Prezzo massimo (facoltativo)</label>
+            <input class="input" type="number" placeholder="Nessun limite" disabled>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Frequenza di controllo</span>
+            <div class="freq-grid">
+              <button type="button" class="freq-option tabular" disabled>15 min</button>
+              <button type="button" class="freq-option tabular" disabled>30 min</button>
+              <button type="button" class="freq-option tabular" disabled>1 h</button>
+              <button type="button" class="freq-option tabular" disabled>3 h</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" disabled>Salva ricerca</button>
+        </div>
+
+        <nav class="bottom-nav">
+          <a href="#annunci" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 6. STATI: VUOTO, PRIMO CONTROLLO, CARICAMENTO, ERRORE -->
+    <section class="frame-wrapper" aria-label="Stati vuoto, caricamento ed errore">
+      <div class="frame-caption">Stati: Vuoto, Primo controllo, Errore, Caricamento</div>
+      <div class="phone">
+        <header class="page-header">
+          <h1 class="page-title">Annunci</h1>
+        </header>
+
+        <div class="content">
+          <div style="padding: 16px;">
+            <div class="banner banner-error" role="alert">
+              <div class="banner-error-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                <span>Impossibile caricare gli annunci al momento. Controlla la connessione e riprova.</span>
+              </div>
+              <button class="btn btn-secondary" type="button" style="align-self: flex-start;">Riprova</button>
+            </div>
+          </div>
+
+          <div class="empty-state" style="padding: 20px 24px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h2 class="empty-title">Primo controllo in corso</h2>
+            <p class="empty-desc">Stiamo cercando gli annunci più recenti per le tue ricerche. Riprova tra qualche minuto.</p>
+          </div>
+
+          <div class="empty-state" style="padding: 20px 24px; border-top: 1px solid var(--border-subtle);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <h2 class="empty-title">Nessun annuncio ancora</h2>
+            <p class="empty-desc">Crea una ricerca salvata per iniziare a monitorare i nuovi annunci su Subito.</p>
+            <button class="btn btn-primary" style="max-width: 220px; margin-top: 4px;">Crea la prima ricerca</button>
+          </div>
+
+          <!-- Scheletro caricamento -->
+          <div aria-busy="true" aria-label="Caricamento annunci" style="border-top: 1px solid var(--border-subtle);">
+            <div class="skeleton-row">
+              <div class="skel-top">
+                <div class="skel-bar" style="width: 72px; height: 20px;"></div>
+                <div class="skel-bar" style="width: 56px; height: 14px;"></div>
+              </div>
+              <div class="skel-bar" style="width: 92%; height: 15px;"></div>
+              <div class="skel-bar" style="width: 58%; height: 13px;"></div>
+            </div>
+            <div class="skeleton-row">
+              <div class="skel-top">
+                <div class="skel-bar" style="width: 84px; height: 20px;"></div>
+                <div class="skel-bar" style="width: 48px; height: 14px;"></div>
+              </div>
+              <div class="skel-bar" style="width: 80%; height: 15px;"></div>
+              <div class="skel-bar" style="width: 50%; height: 13px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="bottom-nav">
+          <a href="#annunci" class="nav-item is-active" aria-current="page">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span>Annunci</span>
+          </a>
+          <a href="#ricerche" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Ricerche</span>
+          </a>
+          <a href="#nuova" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span>Nuova</span>
+          </a>
+          <a href="#profilo" class="nav-item">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profilo</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* src/app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-bg-canvas: #F4F4F5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #FAFAFA;
+  --color-bg-accent-soft: #FFF7ED;
+  --color-bg-danger-soft: #FEF2F2;
+  --color-border-subtle: #E4E4E7;
+  --color-border-strong: #D4D4D8;
+  --color-text-primary: #09090B;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #71717A;
+  --color-brand: #C2410C;
+  --color-brand-pressed: #9A3412;
+  --color-brand-text: #C2410C;
+  --color-on-brand: #FFFFFF;
+  --color-danger: #B91C1C;
+  --color-danger-pressed: #991B1B;
+  --color-focus-ring: #C2410C;
+  --color-skeleton: #E4E4E7;
+  --color-backdrop: rgba(9, 9, 11, 0.45);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-bg-canvas: #09090B;
+    --color-bg-surface: #121215;
+    --color-bg-subtle: #1C1C21;
+    --color-bg-accent-soft: #24140B;
+    --color-bg-danger-soft: #2A1215;
+    --color-border-subtle: #27272A;
+    --color-border-strong: #3F3F46;
+    --color-text-primary: #FAFAFA;
+    --color-text-secondary: #A1A1AA;
+    --color-text-muted: #8F8F98;
+    --color-brand: #FB923C;
+    --color-brand-pressed: #F97316;
+    --color-brand-text: #FB923C;
+    --color-on-brand: #09090B;
+    --color-danger: #F87171;
+    --color-danger-pressed: #DC2626;
+    --color-focus-ring: #FB923C;
+    --color-skeleton: #27272A;
+    --color-backdrop: rgba(0, 0, 0, 0.7);
+  }
+}
+
+@utility campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility btn-pieno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@utility btn-secondario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@utility btn-distruttivo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}

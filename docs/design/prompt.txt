@@ -1,0 +1,20 @@
+Sei il design lead di un'app web mobile-first (larghezza di riferimento 390 px) chiamata SnipeDeal. Scrivi tutto in italiano.
+
+PRODOTTO. Avvisa quando su Subito compare un annuncio nuovo che corrisponde a una ricerca salvata. Chi la usa compra usato per rivendere: guarda il telefono al volo, in giro, e deve capire in due secondi se aprire l'annuncio prima degli altri. Gli elementi che contano: prezzo, titolo, comune, quanto tempo fa è comparso, quale ricerca l'ha trovato.
+
+SCHERMATE, con barra di navigazione in basso a 4 voci (Annunci, Ricerche, Nuova, Profilo):
+1. Annunci: elenco dei trovati, dal più recente. Ogni voce apre l'annuncio su Subito. Non ci sono foto degli annunci: il design deve funzionare solo con testo. I nuovi dall'ultima visita si distinguono.
+2. Ricerche: massimo 5. Ognuna mostra parola, regione, prezzo massimo, frequenza, ultimo e prossimo controllo. Si può eliminare, con conferma.
+3. Nuova: parola cercata (2-60 caratteri), regione (20 regioni o tutta Italia), prezzo massimo facoltativo, frequenza tra 15 min, 30 min, 1 h, 3 h, 6 h, 12 h, 1 giorno. Quando le ricerche sono 5 il modulo è bloccato e lo spiega.
+4. Profilo: account, id della chat Telegram dove ricevere gli avvisi con istruzioni brevi per trovarlo, uscita.
+Stati obbligatori: vuoto (primo accesso), caricamento, errore, limite raggiunto, primo controllo ancora in corso.
+
+DIREZIONE VISIVA. Stessa famiglia di un altro mio prodotto, un CRM sobrio: caratteri di sistema, spazi multipli di 4 px, margine di pagina 16 px, raggi piccoli (etichette 6, campi e pulsanti 10, pannelli 12), nessuna ombra (le aree si separano con linee o sfondo), icone a linea spessore 1,75, niente emoji, un solo pulsante pieno per area, cifre tabellari. Lì il colore di marca è un verde scuro (#15803d): SnipeDeal deve avere un colore suo, scelto per il soggetto e usato solo per azione principale, voce attiva e novità. Tema chiaro e scuro, segue il sistema.
+Il punto memorabile deve essere uno solo: la riga dell'annuncio, con il prezzo come elemento principale. Tutto il resto quieto.
+DA EVITARE: card tutte uguali in griglia, statistiche decorative, sfumature, neon su nero, sfondo crema con serif, etichette in maiuscoletto sopra i titoli, testi uniti da puntini centrali, frecce nei pulsanti, monospazio per i dettagli, animazioni di entrata.
+ACCESSIBILITÀ: contrasto AA in entrambi i temi, aree di tocco di almeno 44 px, campi con testo da 16 px, fuoco visibile, safe area iPhone, prefers-reduced-motion.
+TECNICA: verrà realizzata in Next.js con Tailwind 4, componenti scritti a mano, nessuna libreria di interfaccia, nessun font esterno.
+
+RISPONDI con due soli blocchi di codice, senza testo prima o dopo.
+BLOCCO 1, DESIGN.md esatto: token colore chiaro e scuro con valori esadecimali e rapporto di contrasto; scala tipografica (dimensione, peso, interlinea); scala spazi; raggi; bordi; icone; poi OGNI componente (barra di navigazione, intestazione pagina, riga annuncio, riga ricerca, etichette, campo testo, select, scelta frequenza, pulsante pieno e secondario, pulsante di eliminazione, finestra di conferma, avviso di errore, stato vuoto, scheletro di caricamento) con altezza, padding, gap, colori per ogni stato (normale, premuto, fuoco, disattivato); layout di ogni schermata con le misure; comportamento da 768 px; testi esatti di interfaccia, errori e stati vuoti.
+BLOCCO 2: un unico file HTML autonomo, CSS scritto a mano con variabili per i token, che mostra le 4 schermate e gli stati, affiancati, ciascuna in un riquadro di 390 px, con dati inventati realistici.
