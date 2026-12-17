@@ -1,0 +1,12 @@
+import { giro } from "@/lib/giro";
+
+export const maxDuration = 300;
+
+// Chiamata da QStash ogni 15 minuti, con header Authorization: Bearer <TICK_SECRET>
+export async function POST(req: Request) {
+  const segreto = process.env.TICK_SECRET;
+  if (!segreto || req.headers.get("authorization") !== `Bearer ${segreto}`) {
+    return new Response("non autorizzato", { status: 401 });
+  }
+  return Response.json(await giro());
+}
